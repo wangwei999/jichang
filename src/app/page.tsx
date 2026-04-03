@@ -1,12 +1,13 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Upload, FileSpreadsheet, Loader2, CheckCircle, AlertCircle, X, FileText, Ticket } from 'lucide-react';
+import { Upload, FileSpreadsheet, Loader2, CheckCircle, AlertCircle, X, FileText, Ticket, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 
 type ProcessMode = 'coupon' | 'normal' | 'credit' | 'pdf' | 'basic';
@@ -726,7 +727,7 @@ export default function Home() {
             <RadioGroup
               value={mode}
               onValueChange={(value) => handleModeChange(value as ProcessMode)}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4"
             >
               <div className="flex items-center space-x-2 p-4 border rounded-lg hover:bg-muted/50 cursor-pointer">
                 <RadioGroupItem value="coupon" id="coupon" />
@@ -776,6 +777,26 @@ export default function Home() {
             </RadioGroup>
           </div>
         </Card>
+
+        {/* 授信报告入口 */}
+        <Link href="/credit-report">
+          <Card className="p-6 hover:bg-muted/50 cursor-pointer transition-colors">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className="p-3 bg-blue-100 dark:bg-blue-950/30 rounded-lg">
+                  <FileText className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-base">授信报告</h3>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    智能自动填报授信报告，支持 Excel、Word、WPS 格式
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="h-5 w-5 text-muted-foreground" />
+            </div>
+          </Card>
+        </Link>
 
         {/* 功能说明 */}
         <Card className="p-6 bg-muted/50">
